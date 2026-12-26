@@ -1,0 +1,6 @@
+{
+  "name": "X Clone Pro",
+  "description": "Independent multi-account app cloner and isolated container manager built for Android 12–15 with full Arabic RTL and English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

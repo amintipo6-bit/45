@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="clones" />
+        <exclude domain="root" path="app_webview_xclone_slot_1" />
+        <exclude domain="root" path="app_webview_xclone_slot_2" />
+        <exclude domain="root" path="app_webview_xclone_slot_3" />
+        <exclude domain="root" path="app_webview_xclone_slot_4" />
+        <exclude domain="root" path="app_webview_xclone_slot_5" />
+        <exclude domain="root" path="app_webview_xclone_slot_6" />
+        <exclude domain="root" path="app_webview_xclone_slot_7" />
+        <exclude domain="root" path="app_webview_xclone_slot_8" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="clones" />
+    </device-transfer>
+</data-extraction-rules>

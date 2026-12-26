@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Play-policy compliant discovery of launchable apps without QUERY_ALL_PACKAGES -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".XCloneApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.XClonePro">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:configChanges="locale|layoutDirection"
+            android:theme="@style/Theme.XClonePro">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Dedicated OS-isolated container processes (:clone_slot_1 .. :clone_slot_8)
+             Each process initializes its own WebView.setDataDirectorySuffix() so cookies,
+             LocalStorage, IndexedDB, and cache are strictly isolated at the OS directory level
+             and appear as independent task cards in Android Recents. -->
+
+        <activity
+            android:name=".container.CloneSlot1Activity"
+            android:exported="false"
+            android:process=":clone_slot_1"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot1"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot2Activity"
+            android:exported="false"
+            android:process=":clone_slot_2"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot2"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot3Activity"
+            android:exported="false"
+            android:process=":clone_slot_3"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot3"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot4Activity"
+            android:exported="false"
+            android:process=":clone_slot_4"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot4"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot5Activity"
+            android:exported="false"
+            android:process=":clone_slot_5"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot5"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot6Activity"
+            android:exported="false"
+            android:process=":clone_slot_6"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot6"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot7Activity"
+            android:exported="false"
+            android:process=":clone_slot_7"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot7"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <activity
+            android:name=".container.CloneSlot8Activity"
+            android:exported="false"
+            android:process=":clone_slot_8"
+            android:taskAffinity="com.aistudio.xclonepro.kqzmxv.slot8"
+            android:documentLaunchMode="intoExisting"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout"
+            android:theme="@style/Theme.XClonePro.Container" />
+
+        <!-- Real Android Managed Profile receiver for optional root-free OS-level cloning -->
+        <receiver
+            android:name=".engine.XCloneDeviceAdminReceiver"
+            android:description="@string/device_admin_description"
+            android:exported="true"
+            android:label="@string/device_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

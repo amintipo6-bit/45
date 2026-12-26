@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">X Clone Pro</string>
+    <string name="device_admin_label">X Clone Pro Isolated Profile</string>
+    <string name="device_admin_description">Enables optional Android Managed Profile isolation so native apps can run a separate account without root.</string>
+    <string name="notif_channel_system">X Clone Pro System</string>
+    <string name="notif_channel_system_desc">Status alerts and isolation diagnostics for X Clone Pro</string>
+</resources>

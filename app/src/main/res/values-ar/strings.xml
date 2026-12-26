@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">X Clone Pro</string>
+    <string name="device_admin_label">مساحة X Clone Pro المعزولة</string>
+    <string name="device_admin_description">يتيح إنشاء ملف عمل معزول عبر نظام Android لتشغيل حساب ثانٍ من التطبيقات الأصلية دون الحاجة إلى Root.</string>
+    <string name="notif_channel_system">نظام X Clone Pro</string>
+    <string name="notif_channel_system_desc">تنبيهات الحالة وفحوصات العزل لتطبيق X Clone Pro</string>
+</resources>

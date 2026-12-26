@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Strict local-only isolation: never upload cloned session data, cookies, or PINs to cloud backup -->
+    <exclude domain="root" path="app_webview_xclone_slot_1" />
+    <exclude domain="root" path="app_webview_xclone_slot_2" />
+    <exclude domain="root" path="app_webview_xclone_slot_3" />
+    <exclude domain="root" path="app_webview_xclone_slot_4" />
+    <exclude domain="root" path="app_webview_xclone_slot_5" />
+    <exclude domain="root" path="app_webview_xclone_slot_6" />
+    <exclude domain="root" path="app_webview_xclone_slot_7" />
+    <exclude domain="root" path="app_webview_xclone_slot_8" />
+    <exclude domain="file" path="clones" />
+</full-backup-content>
